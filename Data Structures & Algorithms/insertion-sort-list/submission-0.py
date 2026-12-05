@@ -1,0 +1,28 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def insertionSortList(self, head: ListNode | None) -> ListNode | None:
+        if not head or not head.next:
+            return head
+
+        dummy = ListNode(0, head)
+        last_sorted = head
+        curr = head.next
+
+        while curr:
+            if last_sorted.val <= curr.val:
+                last_sorted = curr
+            else:
+                last_sorted.next = curr.next
+                prev = dummy
+                while prev.next and prev.next.val <= curr.val:
+                    prev = prev.next
+                
+                curr.next = prev.next
+                prev.next = curr
+            curr = last_sorted.next
+        return dummy.next
+        
